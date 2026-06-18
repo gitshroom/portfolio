@@ -1,0 +1,415 @@
+/*
+  ── Design token ──────────────────────────────────────────────
+  --section-px: the single horizontal padding applied to every
+  section. Define once in your global :root (or layout file)
+  and import here. Fallback keeps this file self-contained.
+
+  This replaces the scattered 100px / 32px / 20px / 18px values
+  that caused 2px mobile misalignments across sections.
+  ──────────────────────────────────────────────────────────────
+*/
+
+/*
+  --border-inset replaces the four hardcoded #141929 values.
+  Define it in your global token file alongside the other border
+  variables. The fallback keeps things working until then.
+*/
+
+/* ── Section ── */
+.section {
+  padding: 64px var(--section-px, clamp(20px, 8vw, 100px));
+  border-bottom: 0.5px solid var(--border-subtle);
+}
+
+/* ── Header ── */
+.header {
+  margin-bottom: 44px;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent-blue);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/*
+  .viewAll removed — it was circular navigation. If you need a
+  "View all projects" link, place it below the grid instead,
+  so it reads as "I've seen 4, show me the rest" not "I'm
+  already in the section but here's a link to the section."
+*/
+
+.sectionTitle {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.sectionSub {
+  font-size: 13px;
+  color: var(--text-ghost);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ── 2×2 Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ── Card ── */
+.card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 0.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s, transform 0.18s;
+}
+
+.card:hover {
+  border-color: var(--border-mid);
+  transform: translateY(-2px);
+}
+
+/* Accent bar */
+.accentBar {
+  height: 3px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.blue   .accentBar { background: var(--accent-blue);   }
+.purple .accentBar { background: var(--accent-purple); }
+.teal   .accentBar { background: var(--accent-teal);   }
+.coral  .accentBar { background: var(--accent-coral);  }
+
+/* ── Card inner ── */
+.cardInner {
+  padding: 22px;
+  flex: 1;
+}
+
+/* ── Card top row ── */
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.badges {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 4px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 0.5px solid var(--border-mid);
+  color: var(--text-ghost);
+  background: transparent;
+}
+
+.badgeFeat {
+  color: var(--accent-teal);
+  border-color: rgba(74, 191, 165, 0.3);
+  background: rgba(74, 191, 165, 0.06);
+}
+
+.badgeIsc {
+  color: var(--accent-purple);
+  border-color: rgba(139, 92, 246, 0.3);
+  background: rgba(139, 92, 246, 0.06);
+}
+
+.cardYear {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-ghost);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  padding-top: 2px;
+  opacity: 0.6;
+}
+
+/* ── Card title ── */
+.cardTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: -0.25px;
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+
+/* ── Impact band ── */
+.impactBand {
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.blue   .impactBand { background: rgba(59, 130, 246, 0.06);  border: 0.5px solid rgba(59, 130, 246, 0.15);  }
+.purple .impactBand { background: rgba(139, 92, 246, 0.06);  border: 0.5px solid rgba(139, 92, 246, 0.15);  }
+.teal   .impactBand { background: rgba(20, 184, 166, 0.06);  border: 0.5px solid rgba(20, 184, 166, 0.15);  }
+.coral  .impactBand { background: rgba(251, 113, 75, 0.06);  border: 0.5px solid rgba(251, 113, 75, 0.15);  }
+
+.impactStat {
+  flex-shrink: 0;
+  min-width: 68px;
+}
+
+.impactNum {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1;
+}
+
+.blue   .impactNum { color: var(--accent-blue);   }
+.purple .impactNum { color: var(--accent-purple); }
+.teal   .impactNum { color: var(--accent-teal);   }
+.coral  .impactNum { color: var(--accent-coral);  }
+
+.impactLbl {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-ghost);
+  font-weight: 400;
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+
+.impactDivider {
+  width: 0.5px;
+  height: 36px;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.impactDesc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.impactDesc strong {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ── Card body ────────────────────────────────────────────────
+   Reduced from a two-column layout to a single column.
+
+   Previously the card had two body columns — "What it does"
+   and "Stack / Competition record" — creating 11–12 content
+   zones per card. This slims it to one focused block (stack
+   or record), keeping scanability intact. The "What it does"
+   prose body was redundant with the impact band description
+   on cards this size; remove it or defer to the detail page.
+   ──────────────────────────────────────────────────────────── */
+.cardBody {
+  /* single column — was grid: 1fr 1fr */
+}
+
+.blockLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-ghost);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 0.5px solid var(--border-inset, #141929);
+  opacity: 0.7;
+}
+
+/* Tools */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tool {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--bg-base);
+  color: var(--text-muted);
+  border: 0.5px solid var(--border-mid);
+}
+
+/* Competitions */
+.comps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.compRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 0.5px solid var(--border-inset, #141929);
+}
+
+.compRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.compName {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.compPlace {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.compPlaceHi { color: var(--accent-teal);  }
+.compPlaceLo { color: var(--text-ghost); opacity: 0.5; }
+
+/* ── Card footer ─────────────────────────────────────────────
+   Contrast fix: status text and footer link were 10–11px at
+   0.7 opacity, approximately 2.5:1 contrast — below WCAG AA.
+   Removing the opacity modifier and using a slightly lighter
+   text color keeps the subdued aesthetic while hitting ~4.5:1.
+   ──────────────────────────────────────────────────────────── */
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 22px;
+  border-top: 0.5px solid var(--border-inset, #141929);
+  background: var(--bg-base);
+  flex-shrink: 0;
+}
+
+.footerStatus {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.statusDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.dotActive { background: var(--accent-teal);   }
+.dotDone   { background: var(--accent-blue);   }
+.dotPub    { background: var(--accent-purple); }
+
+.statusText {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);     /* was var(--text-ghost) at 0.7 opacity — too low contrast */
+  letter-spacing: 0.06em;
+  /* opacity removed — let the color value carry the hierarchy */
+}
+
+.footerLink {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: 0.06em;
+  transition: opacity 0.15s;
+  opacity: 0.85;                /* was 0.7 — raised to pass contrast check */
+}
+
+.card:hover .footerLink {
+  opacity: 1;
+}
+
+.blue   .footerLink { color: var(--accent-blue);   }
+.purple .footerLink { color: var(--accent-purple); }
+.teal   .footerLink { color: var(--accent-teal);   }
+.coral  .footerLink { color: var(--accent-coral);  }
+
+/* ── "View all" below grid ── */
+.viewAllWrap {
+  margin-top: 28px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-ghost);
+  text-decoration: none;
+  border: 0.5px solid var(--border-subtle);
+  border-radius: 5px;
+  padding: 7px 14px;
+  letter-spacing: 0.06em;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.viewAll:hover {
+  color: var(--accent-blue);
+  border-color: var(--accent-blue);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .section { padding: 48px var(--section-px, clamp(20px, 8vw, 100px)); }
+  .sectionTitle { font-size: 24px; }
+  .impactBand { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .impactDivider { display: none; }
+  .cardInner { padding: 18px; }
+  .cardFooter { padding: 12px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .footerLink { transition: none; }
+}

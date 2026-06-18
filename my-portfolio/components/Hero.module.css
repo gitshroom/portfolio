@@ -1,0 +1,139 @@
+/* ── Hero ── */
+.hero {
+  min-height: calc(100dvh - 57px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /*
+    Single clamp token for horizontal padding — used across ALL sections.
+    Drop this into a global :root or layout token and reference it everywhere
+    so Hero / TopProjects / NicheGrid always align.
+  */
+  padding: 52px var(--section-px, clamp(20px, 8vw, 100px)) 40px;
+  border-bottom: 0.5px solid var(--border-subtle);
+}
+
+/* Role — small mono label, clearly subordinate to the name */
+.role {
+  font-family: var(--font-mono);
+  font-size: 11px;           /* was 21px — that was larger than the credentials */
+  color: var(--accent-blue);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+/* Name */
+.name {
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.nameAccent {
+  color: var(--accent-blue);
+}
+
+/* Credentials — reduced from 15px to 11px so they read as metadata */
+.creds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 24px;
+}
+
+.cred {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;           /* was 15px — competing with the H1 at that size */
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 0.5px solid var(--border-subtle);
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.credHi {
+  border-color: rgba(74, 191, 95, 0.27);
+  color: var(--accent-teal);
+}
+
+/* Description — reduced from 25px; now clearly body copy under the H1 */
+.desc {
+  font-size: 17px;           /* was 25px — nearly as large as the H1 at small viewports */
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 480px;
+  margin-bottom: 32px;
+  font-weight: 300;
+}
+
+.descStrong {
+  color: #C8D0DC;
+  font-weight: 400;
+}
+
+/* CTAs — Download CV is now primary (recruiter's most valuable action) */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-blue);
+  color: var(--bg-base);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 11px 22px;
+  border-radius: var(--radius-md);
+  transition: background 0.15s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ctaPrimary:hover {
+  background: var(--accent-blue-hi);
+}
+
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border: 0.5px solid var(--border-mid);
+  padding: 11px 18px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.ctaSecondary:hover {
+  border-color: var(--border-strong);
+  color: #C8D0DC;
+}
+
+@media (max-width: 640px) {
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctaPrimary,
+  .ctaSecondary { transition: none; }
+}
